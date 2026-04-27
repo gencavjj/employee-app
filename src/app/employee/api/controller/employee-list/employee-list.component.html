@@ -1,0 +1,34 @@
+<div class="panel panel-default">
+  <div class="panel-heading">
+    <h1>List of Employees</h1>
+  </div>
+  <div class="panel-body">
+    <table class="table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let employee of employees()">
+          <td>{{ employee.employeeId }}</td>
+          <td>{{ employee.firstName }} {{ employee.lastName }}</td>
+          <td>{{ employee.emailAddress }}</td>
+          <td *ngIf="pendingDeleteId() !== employee.employeeId" class="actions-col">
+            <button (click)="showDetails(employee.employeeId!)"   class="btn btn-sm btn-outline-info action-btn">Details</button>
+            <button (click)="editEmployee(employee.employeeId!)"  class="btn btn-sm btn-outline-warning action-btn">Edit</button>
+            <button (click)="askToDelete(employee.employeeId!)"   class="btn btn-sm btn-outline-danger action-btn">Delete</button>
+          </td>
+          <td *ngIf="pendingDeleteId() === employee.employeeId" class="actions-col">
+            <span class="confirm-prompt">Are you sure?</span>
+            <button (click)="confirmDelete(employee.employeeId!)" class="btn btn-sm btn-danger    action-btn">Yes, delete</button>
+            <button (click)="cancelDelete()"                      class="btn btn-sm btn-secondary action-btn">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

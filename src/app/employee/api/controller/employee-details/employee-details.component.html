@@ -1,0 +1,10 @@
+<div *ngIf="employee() as e" class="employee-details">
+  <h2>Employee Details</h2>
+  <div><label>ID:</label> {{ e.employeeId }}</div>
+  <div><label>First Name:</label> {{ e.firstName }}</div>
+  <div><label>Last Name:</label> {{ e.lastName }}</div>
+  <div><label>Email Address:</label> {{ e.emailAddress }}</div>
+  <hr/>
+</div>
+
+<button (click)="backToList()" class="btn btn-primary">Back to Employee List</button>

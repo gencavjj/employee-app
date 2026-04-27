@@ -1,0 +1,31 @@
+<h3>Create Employee</h3>
+
+<div *ngIf="!created()" style="max-width: 400px;">
+  <form (ngSubmit)="onSubmit()" #employeeForm="ngForm">
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input type="text" class="form-control" id="firstName" name="firstName"
+             required [(ngModel)]="request.firstName">
+    </div>
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" class="form-control" id="lastName" name="lastName"
+             required [(ngModel)]="request.lastName">
+    </div>
+    <div class="form-group">
+      <label for="emailAddress">Email Address</label>
+      <input type="email" class="form-control" id="emailAddress" name="emailAddress"
+             required [(ngModel)]="request.emailAddress">
+    </div>
+    <button type="submit" class="btn btn-success" [disabled]="!employeeForm.valid">Submit</button>
+  </form>
+</div>
+
+<div *ngIf="created() as createdEmployee" style="max-width: 400px;">
+  <div class="alert alert-success">
+    <strong>Employee created.</strong>
+    {{ createdEmployee.firstName }} {{ createdEmployee.lastName }} (id: {{ createdEmployee.employeeId }}) was added.
+  </div>
+  <button class="btn btn-primary" (click)="goToList()">Back to Employee List</button>
+  <button class="btn btn-secondary" style="margin-left: 10px" (click)="addAnother()">Add another</button>
+</div>
